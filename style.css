@@ -1,0 +1,108 @@
+/* Bầu Cua Tết — giao diện theo bản thiết kế đã duyệt */
+:root {
+  --cream: #FDEBDC;
+  --pink: #FDBEB8;
+  --tan: #E5A98B;
+  --coral: #DA6954;
+  --olive: #8A8752;
+  --olive-dark: #5E5C2E;
+  --olive-tint: #EDECD6;
+  --text: #5A2A22;
+  --muted: #6E3A2E;
+  --title: #C24E3A;
+  --minus: #B8432F;
+  --plus: #4E4C24;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--cream); color: var(--text); font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
+button { font-family: inherit; cursor: pointer; color: inherit; }
+button:disabled { cursor: not-allowed; }
+img { display: block; }
+.display { font-family: 'Baloo 2', 'Be Vietnam Pro', sans-serif; font-weight: 800; }
+.title { font-family: 'Baloo 2', sans-serif; font-weight: 800; color: var(--title); line-height: 1; }
+.deco { position: absolute; pointer-events: none; }
+.rel { position: relative; }
+.row { display: flex; align-items: center; }
+.col { display: flex; flex-direction: column; }
+.grow { flex-grow: 1; min-width: 0; }
+.muted { color: var(--muted); }
+.plus { color: var(--plus); }
+.minus { color: var(--minus); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.btn {
+  font-family: 'Baloo 2', sans-serif; font-weight: 800; background: var(--coral); color: #fff;
+  border: none; border-radius: 999px; min-height: 60px; padding: 8px 36px; font-size: 26px; white-space: nowrap;
+}
+.btn:disabled { background: #E9C4B8; color: #7A5A50; }
+.btn:not(:disabled):active { transform: translateY(1px); }
+.btn-soft { background: #fff; color: var(--text); border: 2px solid var(--tan); font-family: inherit; font-weight: 700; border-radius: 999px; min-height: 44px; padding: 0 14px; font-size: 14px; }
+.btn-soft.on { background: var(--pink); border-color: var(--coral); }
+.pill { font-weight: 700; background: var(--pink); border-radius: 999px; padding: 4px 14px; }
+.tag-olive { font-size: 12px; font-weight: 700; background: var(--olive-dark); color: #fff; border-radius: 999px; padding: 3px 10px; }
+.card { background: #fff; border: 2px solid var(--tan); border-radius: 16px; }
+.card-olive { background: var(--olive-tint); border: 2px solid var(--olive); border-radius: 16px; }
+.card-pink { background: var(--pink); border-radius: 20px; }
+.off { font-size: 12px; font-weight: 700; color: var(--minus); }
+.frame { position: absolute; inset: 14px; border: 2px solid var(--tan); border-radius: 18px; pointer-events: none; }
+.err { color: var(--minus); font-weight: 700; font-size: 14px; min-height: 20px; }
+
+/* Ô con vật */
+.tile { background: #fff; border: 3px solid var(--tan); border-radius: 18px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px; color: var(--text); position: relative; }
+.tile.has { border-color: var(--coral); }
+.tile.sel { background: var(--pink); border: 5px solid var(--coral); padding: 4px; }
+.tile.sel img { background: #fff; border-radius: 12px; }
+.tile.sel-olive { background: var(--olive-tint); border: 5px solid var(--olive); padding: 4px; }
+.tile.sel-olive img { background: #fff; border-radius: 12px; }
+.tile .check { position: absolute; top: -10px; right: -10px; }
+.tile .name { font-weight: 700; font-size: 15px; }
+.chip { font-size: 12px; font-weight: 700; background: var(--pink); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+
+/* Lắc */
+@keyframes shake { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-6deg) scale(1.03) } 75% { transform: rotate(6deg) scale(1.03) } }
+.rolling { animation: shake .18s linear infinite; }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0 } 70% { transform: scale(1.08) } 100% { transform: scale(1); opacity: 1 } }
+.pop { animation: pop .45s ease-out both; }
+
+/* ============ MÀN HÌNH CHÍNH (khung 1280×720 tự co giãn) ============ */
+body.host { overflow: hidden; height: 100vh; }
+.stage { width: 1280px; height: 720px; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--s, 1)); background: var(--cream); overflow: hidden; }
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.netbar { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); background: var(--minus); color: #fff; font-weight: 700; padding: 6px 16px; border-radius: 999px; z-index: 9; display: none; font-size: 14px; }
+body.offline .netbar { display: block; }
+.host .h-slot { padding: 12px 20px; display: flex; flex-direction: column; gap: 2px; min-height: 92px; }
+.host .h-slot.empty { border: 2px dashed var(--tan); border-radius: 18px; justify-content: center; color: #8B5A4A; }
+.host .h-slot .lbl { font-size: 13px; font-weight: 700; color: var(--minus); }
+.host .h-slot.empty .lbl { color: #8B5A4A; }
+.host .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.host .board .tile { border-radius: 20px; padding: 8px; gap: 4px; }
+.host .board .tile .nm { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 24px; line-height: 1; }
+.host .board .chips { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.host .board .chip { font-size: 14px; padding: 3px 10px; }
+.host .turn { display: flex; justify-content: space-between; align-items: center; background: #fff; border-radius: 12px; padding: 8px 12px; gap: 8px; }
+.host .turn.now { outline: 3px solid var(--coral); }
+.host .line { display: flex; align-items: center; gap: 16px; padding: 10px 20px; }
+.host .line .amt { font-size: 26px; font-weight: 700; }
+.host .rank { display: flex; justify-content: space-between; padding: 7px 18px; font-size: 20px; border-radius: 12px; }
+.mini-btn { font-size: 13px; font-weight: 700; border: 2px solid var(--minus); color: var(--minus); background: #fff; border-radius: 999px; padding: 2px 10px; min-height: 30px; }
+
+/* ============ ĐIỆN THOẠI ============ */
+body.phone { min-height: 100vh; min-height: 100dvh; }
+.ph { max-width: 480px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; padding: 24px 18px 22px; display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden; }
+.ph > *:not(.deco) { position: relative; }
+.ph .grid6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ph .grid6 .tile img { width: 100%; max-width: 78px; aspect-ratio: 1; height: auto; }
+.ph .grid6 .tile { min-height: 44px; }
+.ph label { font-weight: 700; font-size: 15px; }
+.ph input[type=text] { font-family: inherit; font-size: 20px; border: 2px solid var(--tan); border-radius: 12px; padding: 10px 12px; min-height: 48px; width: 100%; background: var(--cream); color: var(--text); }
+.ph input[type=text]:focus { outline: 3px solid var(--coral); outline-offset: 1px; }
+.ph .role { background: #fff; border: 3px solid var(--tan); border-radius: 14px; padding: 10px; min-height: 64px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.ph .role.on { background: var(--pink); border-color: var(--coral); }
+.ph .role:disabled { background: #F3EEE8; color: #6E5F58; border-color: #E6DDD4; }
+.ph .role b { font-size: 17px; }
+.ph .role span { font-size: 12px; }
+.ph .step { width: 48px; height: 48px; border-radius: 12px; border: 2px solid var(--coral); background: var(--cream); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ph .rowline { display: flex; justify-content: space-between; gap: 8px; padding: 7px 12px; font-size: 15px; border-radius: 10px; }
+.ph .note { font-size: 13px; color: var(--muted); text-align: center; }
+.ph .big { font-family: 'Baloo 2', sans-serif; font-weight: 800; }
+.toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--text); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 700; z-index: 10; max-width: 90vw; text-align: center; }
